@@ -1,0 +1,19 @@
+SELECT
+  `users`.`name`,
+  AVG(`注文データ`.`注文合計`) AS `平均金額`
+FROM
+  `users`
+  JOIN (
+    SELECT
+      `orders`.`user_id`,
+      `orders`.`id` AS `order_id`,
+      SUM(`order_items`.`quantity` * `products`.`price`) AS `注文合計`
+    FROM
+      `orders`
+      JOIN `order_items` ON `orders`.`id` = `order_items`.`order_id`
+      JOIN `products` ON `order_items`.`product_id` = `products`.`id`
+    GROUP BY
+      `orders`.`id`
+  ) AS `注文データ` ON `users`.`id` = `注文データ`.`user_id`
+GROUP BY
+  `users`.`id`;

@@ -1,0 +1,7 @@
+SELECT
+  DATE_FORMAT(`order_date`,'%Y-%m') AS `年月`,
+  COUNT(*) AS `注文件数`
+FROM
+ `orders`
+GROUP BY
+ `年月`;

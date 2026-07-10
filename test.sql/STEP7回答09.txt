@@ -1,0 +1,14 @@
+SELECT
+  `users`.`name` AS `ユーザー名`,
+  SUM(`quantity`*`price`) AS `注文金額`
+FROM
+  `users`
+  JOIN `orders` ON `users`.`id` = `orders`.`user_id`
+  JOIN `order_items` ON `orders`.`id` = `order_items`.`order_id`
+  JOIN `products` ON `order_items`.`product_id` = `products`.`id`
+GROUP BY
+  `users`.`id`,`users`.`name`
+ORDER BY
+  `注文金額` DESC
+LIMIT 
+  1;

@@ -1,0 +1,6 @@
+UPDATE
+  `users`
+SET
+  `age` = 24
+WHERE
+  `name` = "田中美咲";

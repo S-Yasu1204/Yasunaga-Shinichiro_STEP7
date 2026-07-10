@@ -1,0 +1,9 @@
+SELECT
+  `users`.`name`
+FROM
+  `users` 
+  JOIN `orders` ON `users`.`id` = `orders`.`user_id`
+  JOIN `order_items` ON `orders`.`id` = `order_items`.`order_id`
+  JOIN `products` ON `order_items`.`product_id` = `products`.`id`
+WHERE
+  `products`.`product_name` = "テレビ"	;

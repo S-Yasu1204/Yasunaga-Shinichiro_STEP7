@@ -1,0 +1,4 @@
+INSERT INTO
+  `order_items`(`id`,`order_id`,`product_id`,`quantity`)
+VALUES
+  (10,10,6,1);

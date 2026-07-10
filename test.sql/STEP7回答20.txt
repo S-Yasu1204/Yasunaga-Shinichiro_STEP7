@@ -1,0 +1,8 @@
+SELECT
+  `users`.`id`,
+  MAX(`orders`.`order_date`)
+FROM
+  `users`
+  JOIN `orders` ON `users`.`id` = `orders`.`user_id`
+GROUP BY
+  `users`.`id`

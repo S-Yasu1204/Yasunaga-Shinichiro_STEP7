@@ -1,0 +1,7 @@
+SELECT
+  `products`.*
+FROM
+  `products`
+  LEFT JOIN `order_items` ON `products`.`id` = `order_items`.`product_id`
+WHERE
+  `order_items`.`id` IS NULL;

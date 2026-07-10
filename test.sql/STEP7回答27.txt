@@ -1,0 +1,6 @@
+UPDATE
+  `orders`
+SET
+  `order_date` = "2024-05-01"
+WHERE
+  `orders`.`order_date` < "2024-05-01";

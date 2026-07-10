@@ -1,0 +1,8 @@
+SELECT
+  `user_id`,SUM(`quantity`*`price`) AS `総額`
+FROM
+  `orders`
+  JOIN `order_items` ON `orders`.`id` = `order_items`.`order_id`
+  JOIN `products` ON `order_items`.`product_id` = `products`.`id`
+GROUP BY
+ `user_id`;

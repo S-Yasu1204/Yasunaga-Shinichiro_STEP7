@@ -1,0 +1,4 @@
+INSERT INTO
+  `products`(`id`,`product_name`,`price`)
+VALUES
+  (6,"エアコン",60000);

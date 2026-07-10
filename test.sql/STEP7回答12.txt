@@ -1,0 +1,9 @@
+SELECT
+  `order_items`.`order_id`,
+  COUNT(*)
+FROM
+  `order_items`
+GROUP BY
+  `order_items`.`order_id`
+HAVING
+  COUNT(*) >= 2;
